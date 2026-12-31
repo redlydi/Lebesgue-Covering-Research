@@ -1,0 +1,282 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A counterexample to Gibbs's hexagon conjecture for finite families of bodies of constant width},pdfsubject={Research draft on universal coverings}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\eps}{\varepsilon}
+\title{A counterexample to Gibbs's hexagon conjecture\\for finite families of bodies of constant width}
+\author{Research manuscript --- draft for review}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In his study of Lebesgue's universal covering problem, Gibbs conjectured that a minimum-area common convex cover of any family of planar bodies of constant width one can be contained in a hexagon with three pairs of opposite sides at distance one. We disprove this assertion for finite families. Three smooth bodies, given by a disk and two trigonometric-polynomial support functions, suffice: every minimum-area common cover has width strictly greater than one in every direction. We establish the result analytically by a perturbative reduction to a phase optimization, and give explicit rational parameters with an independent, reproducible exact-arithmetic certificate. Two inputs cannot exhibit this stronger obstruction, so three is sharp. By stability and classical approximation, counterexamples also exist consisting of three Reuleaux polygons. The corresponding conjecture for the class of all width-one bodies, and Lebesgue's universal covering constant itself, are not resolved here.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Constant width; convex covering; support functions; Lebesgue's covering problem; hexagon conjecture.\\
+\textbf{MSC 2020.} 52A10, 52A40.
+
+\section{Introduction}
+
+Lebesgue's universal covering problem asks for the least area of a convex subset of the Euclidean plane that contains a congruent copy of every set of diameter one. All congruences in this paper allow reflections as well as translations and rotations. By planar diameter completion, it suffices to cover all bodies of constant width one.
+
+Based on simulations of finite test families, Gibbs \cite[\S\S 2--3, 10]{gibbs2014} proposed that a minimum-area common convex cover of any family of width-one shapes can be contained in a hexagon whose three pairs of opposite sides are parallel and one unit apart. This would be a useful structural reduction; the more specific regular-hexagon construction is a universal cover by P\'al's theorem, and several successive improvements have been obtained by truncating it \cite{bbg2015}. However, the assertion about arbitrary finite families is false.
+
+For a finite family $\mathcal F$ of convex bodies, define
+\[
+  L(\mathcal F)=\min\{\area(C):C\text{ is compact convex and contains a congruent copy of every }K\in\mathcal F\}.
+\]
+We write $h_K(\theta)=\max_{x\in K}x\cdot u_\theta$,
+$u_\theta=(\cos\theta,\sin\theta)$, and
+$w_K(\theta)=h_K(\theta)+h_K(\theta+\pi)$.
+Our main result is the following.
+
+\clearpage
+\begin{theorem}[Counterexample]\label{thm:main}
+For every sufficiently small nonzero $\delta$, and all sufficiently small positive $\eps$ depending on $\delta$, let $K_0,K_1,K_2$ have support functions
+\begin{align}
+h_0(\theta)&=\tfrac12,\nonumber\\
+h_1(\theta)&=\tfrac12+\eps\cos(3\theta),\label{eq:bodies}\\
+h_2(\theta)&=\tfrac12+\eps\bigl(2\cos(9\theta)+\delta\sin(15\theta)\bigr).\nonumber
+\end{align}
+These are real-analytic, strictly convex bodies of constant width one. Every minimizing common convex cover $C$ of these three bodies satisfies
+\[
+                         \min_{\theta} w_C(\theta)>1 .
+\]
+In particular no such minimizer is contained in even a single strip of width one, let alone in a hexagon of the proposed kind.
+\end{theorem}
+
+\begin{theorem}[Explicit parameters]\label{thm:explicit}
+The conclusion holds for $\delta=1/10$ and $\eps=10^{-24}$. In fact, for these choices every minimizing common cover satisfies $w_C(\theta)>1+10^{-30}$ for all $\theta$.
+\end{theorem}
+
+Theorem \ref{thm:main} has a purely analytic proof. Theorem \ref{thm:explicit} uses a finite exact-arithmetic certificate, with explicit upper bounds on all discretization errors. No claim of historical priority is made here. Neither theorem concerns the optimum among covers of \emph{all} width-one bodies. In particular, the possibility that a universal minimizer lies in a parallel-sided hexagon is left open.
+
+\section{Reduction to a phase optimization}
+
+Recall the standard support-function criterion: a smooth periodic $h$ with $h+h''>0$ is the support of a strictly convex planar body. If also $h(\theta)+h(\theta+\pi)=1$, the body has constant width one. For \eqref{eq:bodies}, the latter identity follows from odd frequencies. The former follows from $\eps<1/16$ and $\eps(160+224|\delta|)<1/2$.
+
+Fix the disk at the origin and use a common orthogonal transformation to fix the orientation of $K_1$. Reflections of $K_1$ do not change it. With $t=3\theta$, the scaled support deviations of the three centered bodies are
+\[
+ f_0(t)=0,\qquad f_1(t)=\cos t,\qquad
+ f_2(t)=g_\delta(t+\phi),\quad g_\delta(t)=2\cos(3t)+\delta\sin(5t).
+\]
+Here $\phi$ ranges freely over the circle. An orientation-reversing motion of $K_2$ is included by replacing $\delta$ with $-\delta$ and relabeling the phase; reflection of the entire configuration reduces that case to $\delta>0$.
+
+Any minimizing cover equals the convex hull of a set of fitted copies: otherwise that hull would be a proper convex subset with smaller area. Such a minimum exists, since after fixing the disk, configurations with bounded hull area have bounded translations and the orthogonal group is compact.
+
+For fixed small $\delta$, the centered configuration has area at most $\pi/4+O(\eps)$. Each translated body contains a disk of radius $r=1/2-M\eps$ about its translation vector, for a fixed sufficiently large $M$, by support comparison. The hull of this disk and the centered disk of radius $r$ has area $\pi r^2+2r|t_i|$, where $t_i$ is the translation vector. It follows that $|t_i|=O(\eps)$ uniformly at every minimizer. Write $t_i=\eps a_i$ and put $a_0=0$.
+
+The support of the hull is $1/2+\eps F(\theta)$, where
+\[
+ F(\theta)=\max\{0,\ \cos(3\theta)+a_1\cdot u_\theta,\
+                      g_\delta(3\theta+\phi)+a_2\cdot u_\theta\}.
+\]
+The support-function area formula (also valid for the Lipschitz support of this hull) gives
+\begin{equation}\label{eq:area}
+ \area(C)=\frac{\pi}{4}+\frac{\eps}{2}\int_0^{2\pi}F(\theta)\,d\theta+
+        \frac{\eps^2}{2}\int_0^{2\pi}(F^2-F'^2)\,d\theta .
+\end{equation}
+The last integral is uniformly bounded on bounded scaled translations and all phases, because the profiles and their derivatives are uniformly bounded. Thus every subsequential limit of exact minimizing scaled translations and phases, as $\eps\to0$, minimizes the first-order objective $\int F$. Indeed compare \eqref{eq:area} with any fixed competing scaled translations and phase and divide by $\eps/2$.
+
+\begin{lemma}[First-order centering]\label{lem:center}
+For every phase $\phi$ and all sufficiently small $\lvert\delta\rvert$, the unique minimizer of $\int F$ over the scaled translations $a_1,a_2$ is $a_1=a_2=0$.
+\end{lemma}
+\begin{proof}
+Let $R$ be rotation by $2\pi/3$. The unshifted profiles have period $2\pi/3$ in $\theta$, so the integral of the maximum is invariant under simultaneously rotating both translation vectors by $R$. By convexity of the maximum, averaging the three rotated states gives the zero translations and does not increase the integral.
+
+Suppose equality holds. The pointwise Jensen deficit is continuous and nonnegative, so it vanishes everywhere. At a direction where one centered profile is the unique maximizer, that label must maximize in all three rotated translation states (each gap from that label is nonnegative, with average zero).
+
+For sufficiently small $\lvert\delta\rvert$, the function $g_\delta$ has six simple zeros per period and three positive intervals, all of length strictly less than $\pi$. This follows from the simple zeros of $2\cos3t$, monotonicity on small root neighborhoods, and uniform nonvanishing away from them. Both $\cos t$ and $g_\delta(t+\phi)$ have positive sets of measure $\pi$ by antipodality. Their positive sets cannot contain each other except on null sets: one is a single semicircle and the other is a union of three separated intervals. The same applies to their negative sets. Hence each of the three centered labels, including the zero label, is strictly maximal on some open interval.
+
+There are only finitely many pairwise ties since the three distinct profiles are trigonometric polynomials. Following the intervals of strict maxima around the circle produces a connected adjacency graph of the active labels. At a switch of labels $i,j$ at $\theta_0$, continuity implies that both labels tie in all three rotated states. Thus
+\[
+  R^\ell(a_i-a_j)\cdot u_{\theta_0}=0,\qquad \ell=0,1,2.
+\]
+Two of these equations imply $a_i=a_j$. Connectivity and $a_0=0$ give the claimed uniqueness.
+\end{proof}
+
+After centering, the first-order phase objective is the scalar periodic function
+\begin{equation}\label{eq:J}
+ J_\delta(\phi)=\int_0^{2\pi}\max\{0,\cos t,g_\delta(t+\phi)\}\,dt .
+\end{equation}
+Changing variables $t=3\theta$ in the full angular period introduces no multiplicative factor, since the integrand is $2\pi$-periodic in $t$. The function $J_\delta$ is differentiable in $\phi$: for every phase the pairwise ties occur on a null set, so dominated convergence applies to the bounded difference quotients. The reflected chirality is covered by $J_{-\delta}(\phi)=J_\delta(-\phi)$.
+
+\section{No minimizing phase can have a common zero}
+
+A unit-width direction for the hull of the centered profiles would require a common zero of $\cos t$ and $g_\delta(t+\phi)$, equivalently
+\begin{equation}\label{eq:lock}
+                       g_\delta(\pi/2+\phi)=0 .
+\end{equation}
+We call solutions of \eqref{eq:lock} locked phases only for the purposes of this proof.
+
+\begin{lemma}\label{lem:phase}
+For every sufficiently small nonzero $\delta$, no locked phase minimizes $J_\delta$.
+\end{lemma}
+\begin{proof}
+At $\delta=0$, the six solutions of \eqref{eq:lock} are $\phi_j(0)=j\pi/3$, $j=0,\ldots,5$. The implicit function theorem gives six smooth branches $\phi_j(\delta)$, exhausting the solutions for sufficiently small $\lvert\delta\rvert$. Put $s=(-1)^j$, so that the unperturbed locked profile is $G_0(t)=2s\cos3t$.
+
+Differentiating \eqref{eq:lock} along its branch gives
+\[
+   \phi_j'(0)=-\frac{\cos(5\phi_j(0))}{6s}.
+\]
+Consequently the first variation of $G_\delta(t)=g_\delta(t+\phi_j(\delta))$ is
+\begin{align*}
+ q(t)&=\sin(5t+5\phi_j(0))+\cos(5\phi_j(0))\sin3t,\\
+ q_{\rm odd}(t)&=\cos(5\phi_j(0))(\sin5t+\sin3t).
+\end{align*}
+To compute $\partial_\phi J_\delta$ at that locked phase, split the circle into the negative and positive halves of $\cos t$. On the negative half $[\pi/2,3\pi/2]$, the active positive intervals of $G_\delta$ have endpoints where $G_\delta=0$, including any endpoints of the half by the lock. The integral of $G_\delta'$ over these intervals is exactly zero.
+
+On the positive half $[-\pi/2,\pi/2]$, the crossings of $G_0$ and $\cos t$ in its interior are precisely $\pm x_s$, where
+\[
+   0<x_s<\pi/2,\qquad \cos^2 x_s=\frac{3+s/2}{4}.
+\]
+This follows from $\cos3t=4\cos^3t-3\cos t$. For $s=+1$ the active interval of $G_0$ is the central interval $(-x_s,x_s)$, and for $s=-1$ the active intervals are the two outer intervals. The crossing roots are simple; the two boundary roots $\pm\pi/2$ are also simple, since the leading difference there has coefficient $\pm6-1$. Thus this same pattern persists on each locked branch for small $\lvert\delta\rvert$. Denote the continued interior roots by $t_\pm(\delta)$.
+
+Integrating the active derivative using $G_\delta(t_\pm)=\cos t_\pm$ gives
+\[
+    J_\delta'(\phi_j(\delta))
+        =s\bigl(\cos t_+(\delta)-\cos t_-(\delta)\bigr).
+\]
+Writing $H_s(t)=2s\cos3t-\cos t$, implicit differentiation of the roots yields $t_+'(0)=-q(x_s)/H_s'(x_s)$ and $t_-'(0)=q(-x_s)/H_s'(x_s)$. Therefore the derivative at zero, \emph{along the locked branch}, of the last displayed expression is
+\[
+ \frac{2s\sin x_s\,q_{\rm odd}(x_s)}{H_s'(x_s)}\ne0 .
+\]
+Indeed $\cos(5j\pi/3)\in\{\pm1,\pm1/2\}$, and
+$\sin5x_s+\sin3x_s=2\sin4x_s\cos x_s\ne0$, since $\cos^2 x_s$ equals either $7/8$ or $5/8$. The denominator is nonzero by simplicity. Thus all six phase derivatives are nonzero for every sufficiently small nonzero $\delta$. No locked phase can minimize the differentiable periodic objective.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Fix a sufficiently small nonzero $\delta$. By Lemmas \ref{lem:center} and \ref{lem:phase}, every first-order minimizer is centered and has a phase not satisfying \eqref{eq:lock}. Compactness of the minimizing phases implies a uniform strictly positive lower bound, over all such phases and directions $t$, for
+\[
+ \max(0,\cos t,g_\delta(t+\phi))-\min(0,\cos t,g_\delta(t+\phi)).
+\]
+The range can vanish only at the simultaneous zero of the two nonzero profiles. The compact reflected chirality is handled identically.
+
+For an exact minimizing arrangement let $F_i$ be the three individual bracketed profiles in the definition of $F$. Each is antipodally odd, so its hull width is
+\[
+  w_C(\theta)=1+\eps\left(\max_i F_i(\theta)-\min_i F_i(\theta)\right).
+\]
+If arbitrarily small $\eps$ admitted a minimizer with a unit-width direction, take a subsequence of the corresponding bounded scaled translations, phases, chiralities and failing directions. First-order convergence and the centering lemma force zero limiting translations and a minimizing phase of \eqref{eq:J}. The ranges converge uniformly by continuity of finite maxima and minima, contradicting the strictly positive lower bound. This proves the theorem.
+\end{proof}
+
+\section{A fixed explicit triple and an exact certificate}
+
+We give a quantitative variant to remove the existential small-parameter choices. In this section $\delta=1/10$, $\eps=10^{-24}$. Let $M=\max(0,f_1+a_1\cdot u_\theta,f_2+a_2\cdot u_\theta)$ and define $\Phi=\int M$, $\Psi=\int(M^2-M'^2)$. Write $A=\max_i|a_i|$. The centered competitor lies inside the disk of radius $R=1/2+2.1\eps$, and each posed body contains a disk of radius $r=1/2-2.1\eps$. The capsule comparison from Section 2 yields $A\le4.2\pi/(1-4.2\eps)<14$ at a minimum. The unshifted angular profiles are $L$-Lipschitz with $L=19.5$. Thus $|M|\le16.1$, $|M'|\le33.5$, and $|\Psi|<9000$ for minimizing arrangements and centered competitors.
+
+\paragraph{Quantitative centering.}
+Let $u_\ell=u_{\theta+2\pi\ell/3}$ and put
+\[
+ D(\theta)=\tfrac13\sum_{\ell=0}^2\max_i(f_i+a_i\cdot u_\ell)-\max_i f_i.
+\]
+As in Lemma \ref{lem:center}, $D\ge0$, with period $2\pi/3$ and Lipschitz constant at most $2L+A$. For the present value of $\delta$, each open half-circle in $t$ contains a negative trough of $2\cos3(t+\phi)$, where $g_\delta<0$; also a peak of this leading cosine has $g_\delta>1$. Therefore all three centered labels are strictly active somewhere. Their closed active sets cover the circle and have a connected intersection graph. Along a path of at most two edges from a label with $|a_i|=A$ to label zero there is an edge $(i,j)$ with $|a_i-a_j|\ge A/2$. At its shared active angle,
+\[
+ D\ge\tfrac16\sum_{\ell}|(a_i-a_j)\cdot u_\ell|
+        \ge\frac{\sqrt3}{6}|a_i-a_j|\ge\frac{A}{4\sqrt3}.
+\]
+Here the sum of three absolute cosines at angles $120^\circ$ apart is at least $\sqrt3$. Integrating triangular Lipschitz lower envelopes around the three periodic copies of this angle (their radii are at most $1/(4\sqrt3)$, so they are disjoint) gives
+\[
+  \Phi(a,\phi)-J_\delta(\phi)\ge \frac{A^2}{16(2L+A)}.
+\]
+Comparison in \eqref{eq:area} with zero translations and the same phase gives $\Phi-J_\delta\le18000\eps$. Hence $A<4\cdot10^{-9}$.
+
+\paragraph{Phase separation.}
+Suppose some direction of an exact minimizing hull had width at most $1+\eps\eta$, where $\eta=10^{-6}$. The range formula and the zero disk profile give
+$|f_i+a_i\cdot u_\theta|\le\eta$ for $i=1,2$. Hence
+$|\cos t|\le\eta+A$ and $|g_\delta(t+\phi)|\le\eta+A$.
+Since $t$ is within $2(\eta+A)$ of $\pi/2$ modulo $\pi$, and $|g_\delta'|\le6.5$, this implies
+\[
+ |G(\phi)|\le14(\eta+A)<1.41\cdot10^{-5},\quad
+ G(\phi)=2\sin3\phi+\tfrac1{10}\cos5\phi.
+\]
+Thus $\phi$ is within $.018$ of some $k\pi/3$. On each such interval $|G'|>5.49$ with constant sign. The rational centers
+\[
+ p_k=10^{-8}(-1661606,\ 105617097,\ 210216244,\ 
+ 312497659,\ 419776362,\ 524375509)_k
+\]
+are certified in those respective intervals with $|G(p_k)|<10^{-7}$. Consequently $|\phi-p_k|<2.6\cdot10^{-6}$ modulo $2\pi$.
+
+The accompanying exact-arithmetic checker proves the bounds in Table~\ref{tab:values}. The phase objective is $13\pi<41$-Lipschitz, so this gives
+\[
+ J_\delta(\phi)>5.09610-41(2.6\cdot10^{-6})>5.095993.
+\]
+But $\Phi(a,\phi)\ge J_\delta(\phi)$ by Jensen, and the centered competitor $\phi=9/8$ has $J_\delta(9/8)<5.09593$. Comparison of the exact areas in \eqref{eq:area} gives
+$\Phi(a,\phi)\le J_\delta(9/8)+18000\eps$, contradiction. This proves Theorem \ref{thm:explicit}, since $\eps\eta=10^{-30}$.
+
+\begin{table}[htbp]\centering
+\caption{Representative decimal values (not proof decisions) and rigorous common lower/upper thresholds certified by the companion program.}
+\label{tab:values}
+\begin{tabular}{crl}\toprule
+Phase & Approximate $J_\delta$ & Certified inequality\\ \midrule
+$p_0$ & 5.142393616 & $>5.09610$\\
+$p_1$ & 5.096174826 & $>5.09610$\\
+$p_2$ & 5.123839279 & $>5.09610$\\
+$p_3$ & 5.118175468 & $>5.09610$\\
+$p_4$ & 5.156515230 & $>5.09610$\\
+$p_5$ & 5.141415103 & $>5.09610$\\ \midrule
+$9/8$ & 5.095876077 & $<5.09593$\\ \bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Certificate error bounds.}
+The integrand of \eqref{eq:J} is the maximum of three trigonometric polynomials, with at most 22 distinct crossing points (2 for $\cos t=0$ and at most 10 each for $g_\delta=0$ and $g_\delta=\cos t$). The total variation of its derivative on the circle is at most $2\pi\cdot20.5+22\cdot13<416$, by the smooth derivative bounds and the jump bound. For equally spaced mesh width $h=2\pi/N$, the composite trapezoidal error is at most $h^2\operatorname{TV}/8$. This follows by integrating the second derivative measure against the panel kernel $(x-a)(b-x)/2$, whose magnitude is at most $h^2/8$. The periodic sample sum is exactly this trapezoidal rule.
+
+The program uses $N=8192$, a rational approximation $P$ of $\pi$ with error $<10^{-37}$ from Machin's identity, alternating arctangent series, and rational Taylor approximations through degrees 50 and 51 for cosine and sine after range reduction. With integer scale $B=10^{22}$, the unit complex values have error at most $3/B$ in Euclidean norm (including range reduction), and a fixed-point complex multiplication adds error $<2/B$. The rotating samples therefore satisfy $e_{j+1}\le(1+3/B)e_j+5/B$, so $e_j\le6(j+1)/B$ for $j\le8192$. The total arithmetic error of the integral is less than $10^{-12}$. The program certifies all comparisons using the error enclosure
+\[
+ \frac{416}{8}\left(\frac{44}{7N}\right)^2+10^{-12},
+\]
+which bounds both the integration and arithmetic errors. The complete script requires only the Python standard library. The analytic proof of Theorem \ref{thm:main} does not depend on these computations.
+
+\section{Sharp cardinality and Reuleaux polygons}
+
+\begin{lemma}
+For any two placed compact convex bodies of diameter at most one, their joint convex hull has some direction of width at most one.
+\end{lemma}
+\begin{proof}
+If one body contains the other, the conclusion is immediate from its diameter. Otherwise their continuous support functions reverse order somewhere and must agree at some normal $u$. At the opposite normal $-u$, select the body that supplies the larger support. Since its support at $u$ equals the joint hull's support there, the hull's width in direction $u$ is just that body's width in that direction, at most one.
+\end{proof}
+
+For two bodies of width one the common width at such a direction equals one. Taking the hull of fitted copies suffices in the common covering problem; in particular a minimizing hull fitting two inputs can always be contained in a width-one strip. The counterexample of Theorem \ref{thm:main} therefore has the smallest possible cardinality for the stronger obstruction to \emph{all} unit-width strips. This does not resolve a three-strip assertion for two inputs.
+
+\begin{corollary}
+There is a counterexample consisting of three Reuleaux polygons. There is also one consisting of a disk and two Reuleaux polygons.
+\end{corollary}
+\begin{proof}
+The strict no-unit-strip property of the triple in Theorem \ref{thm:main} is stable under sufficiently small Hausdorff perturbations of its inputs. To see this, suppose perturbed triples converging to the given triple have minimizing hulls fitting a width-one strip. Normalize the first pose. The areas of the perturbed minimizing hulls are bounded by matching the poses of an unperturbed minimizer and thickening the hull by the perturbation radius. For large indices the perturbed first input contains a disk of a fixed positive radius, so the normalized near-minimizing hulls and pose translations are uniformly bounded: any distant point would give an arbitrarily large triangle with its base a diameter of this disk perpendicular to the point direction. Along subsequences the poses and strip normals converge. The hulls converge as well, since the inputs converge. By continuity of area and the above comparison their limit is an unperturbed minimizing hull; its width in the limiting strip normal is at most one, a contradiction.
+
+Now approximate each of the constant-width-one supports by Reuleaux polygons of width one, using the classical approximation theorem (see Hynd \cite[Proposition 3.1]{hynd2024}). Uniform support convergence is Hausdorff convergence. The stability just proved supplies the result, either approximating all three inputs or keeping the disk. This conclusion is existential and does not specify the number of arcs required.
+\end{proof}
+
+\section{Conclusion and limitations}
+
+Gibbs's structural statement about arbitrary finite samples cannot be used unconditionally to pass from finite covering optimizations to Lebesgue's global problem. Our example excludes even one tight width direction, for \emph{every} least common cover of that sample. Nevertheless, it does not exclude the existence of three tight width directions in a minimizer for the entire class of diameter-one sets. We neither identify such a minimizer nor improve the unrestricted numerical bounds for Lebesgue's constant.
+
+\paragraph{Methodology and reproducibility.}
+This is an AI-assisted research draft. The analytic derivation was developed with ChatGPT and independently checked by research agents using GPT-6.2 Astra; the explicit phase certificate was developed and replayed using exact rational arithmetic in Python. Human mathematical review, author information and publication disclosures should be finalized before submission. The companion verifier is included with the source and implements the exact comparisons explained in Section 4. No formal proof assistant or external peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{gibbs2014}
+P.~Gibbs, \emph{A New Slant on Lebesgue's Universal Covering Problem},
+arXiv:1401.8217 (2014), especially Sections 2--3 and 10.
+\url{https://arxiv.org/abs/1401.8217}.
+
+\bibitem{bbg2015}
+J.~C. Baez, K.~Bagdasaryan, P.~Gibbs,
+\emph{The Lebesgue universal covering problem},
+J. Comput. Geom. \textbf{6} (2015), 288--299.
+\url{https://arxiv.org/abs/1502.01251}.
+
+\bibitem{hynd2024}
+R.~Hynd, \emph{The Blaschke--Lebesgue theorem revisited},
+Expositiones Mathematicae \textbf{42} (2024), 125617.
+\url{https://doi.org/10.1016/j.exmath.2024.125617}.
+\end{thebibliography}
+\end{document}
