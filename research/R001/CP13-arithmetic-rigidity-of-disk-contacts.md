@@ -1,0 +1,59 @@
+# Harmonic obstructions at incircle contacts of arbitrary planar universal covers
+
+The ambient body below need not be a polygon, need not lie in a hexagon, and need not be an area minimizer. Reflections, rotations, and translations of each input are allowed. The assertions constrain the **exact contacts of one specified contained disk**, not all points of the boundary. They do not determine the minimum covering area.
+
+## Setup and joint-phase obstruction
+
+Let \(C\) be a compact convex planar set containing the disk of radius \(1/2\) centered at 0. Write \(e(t)=(\cos t,\sin t)\) and
+\[
+ E=\{t\bmod 2\pi: h_C(t)=1/2\}.
+\]
+A set of vectors *positively spans* a vector space if its nonnegative cone is that entire space. For finitely many vectors in \(\mathbb R^d\), this is equivalent to their convex hull containing 0 in its interior. For normals in the plane it means they do not all lie in a closed semicircle.
+
+**Harmonic test.** Fix an odd integer \(n\ge3\), finitely many angles \(t_i\), and \(\sigma>0\). Suppose
+\[
+  \overline B_4(0,\sigma)\ \subset\
+       \operatorname{conv}\{(e(t_i),e(nt_i)):i\}.
+\]
+If all \(h_C(t_i)<1/2+\sigma/[2(n^2-1)]\), then \(C\) is not universal.
+
+**Proof.** The function \(h(t)=1/2+a\cos(nt)\) with \(a=1/[2(n^2-1)]\) is a width-one support: \(h+h''=(1-\cos nt)/2\ge0\), \(h(t)+h(t+\pi)=1\). This support criterion follows by parameterizing the convex boundary by \(he+h'Je\); its velocity is \((h+h'')Je\) and its projection onto any given normal attains its maximum at that normal. The same holds for any \(0<a<1/[2(n^2-1)]\), in which case curvature radius is strictly positive. Under translation and rotation the excess over \(1/2\) at \(t_i\) is the inner product of \((e(t_i),e(nt_i))\) with some \(v=(s_1,s_2,a\cos u,a\sin u)\); a reflection of this input is a rotation. Some inner product is at least \(\sigma |v|\ge\sigma a\). Thus the given facet inequalities cannot all hold. In particular any positive-spanning lift of exact contacts rules out the cover, and \(a>0\) can be arbitrarily small. ∎
+
+## Sharp rational-rank restriction
+
+For any base angle \(t_0\in E\), define
+\[
+ r(E)=\dim_{\mathbb Q}\operatorname{span}_{\mathbb Q}
+       \{[(t-t_0)/\pi]\in\mathbb R/\mathbb Q:t\in E\}.
+\]
+This is independent of angle representatives, common rotation and choice of \(t_0\): all pairwise differences generate the same space.
+
+**Theorem 1.** If \(C\) is universal and \(e(E)\) positively spans \(\mathbb R^2\), then \(r(E)\le3\). The bound 3 is attained. In particular \(E\) is at most countable in this case, and almost every bounded circumscribed polygon with five or more distinct facets fails universality.
+
+We use the classical Kronecker theorem for torus rotations, in its following standard form: the closure of \(\{k x:k\in\mathbb Z\}\) in \((\mathbb R/\mathbb Z)^m\) is specified by the integer characters \(\ell\) for which \(\ell\cdot x\in\mathbb Z\). Thus if new angular coordinates are rationally independent modulo the rational span of \(\pi\) and the old coordinates, the closure of the odd-degree phase vectors \((e(nt_j))\) contains all those extra circle coordinates independently, with the old coordinates at their original values. Indeed use \(n=2k+1\), apply the theorem with \(x_j=t_j/\pi\), and translate the resulting compact subgroup by the original phases. There are arbitrarily large positive such \(n\) approaching any target in this closure. All positive-spanning tests below are open conditions on finitely many unit vectors.
+
+**Proof of the upper bound.** Take a minimal positive-spanning subset \(B\) of the contacts. It is finite: the open half-circles of functional directions on which a given normal has positive projection cover the compact circle. In the plane such a minimal subset is either three normals containing 0 strictly in their triangle, or two antipodal pairs. In fact if there is no antipodal pair, Carathéodory gives a strictly positive triple. Given a pair \(\pm u\), there must be normals \(v,w\) in the two open halves of their line. If \(v,w\) are not antipodal, a positive combination of them is a nonzero vector on the line of \(u\); one of \(\pm u\) then completes a strict triple. If all such pairs are antipodal, the two open halves each contribute just one direction.
+
+Normalize \(t_0\in B\) to 0 and put \(r_B=r(B)\). Suppose \(r(E)\ge4\).
+
+* If \(r_B=2\), \(B\) is a strict triple \(n_1,n_2,n_3\) (where \(n_i=e(t_i)\)). Choose two extra normals \(n_4,n_5\) whose classes are independent modulo the span of the base differences. The four relative angles of the five normals are rationally independent modulo \(\pi\). We construct phases \(c_i\in S^1\) such that \(z_i=(n_i,c_i)\) positively span \(\mathbb R^4\). Start with positive numbers \(\lambda_1,\lambda_2,\lambda_3\) balancing the base, and at \(\eta=0\) take \(\lambda_4=\lambda_5=0,\ c_i=n_i\) on the base, \(c_i=-n_i\) on the extras. The five \(z_i\) span \(\mathbb R^4\): the base spans the diagonal plane and the two nonparallel extras span its antidiagonal. Give each extra weight \(\eta>0\) and adjust \(\lambda_1,\lambda_2\) slightly to keep \(\sum\lambda_i n_i=0\); this is possible as the first two are independent. Next change the phases \(c_1,c_2\) slightly to restore \(\sum\lambda_i c_i=0\). The derivative with respect to their two angles at \(\eta=0\) has independent columns \(\lambda_1 Jn_1,\lambda_2 Jn_2\), so the implicit function theorem supplies them. The rank persists and all five weights are now positive. This proves positive spanning. Rotating all \(c_i\) together normalizes \(c_1=e(0)\) without affecting the property; Kronecker then supplies a single odd \(n\ge3\) with the actual lift still positive-spanning.
+
+* If \(r_B\le1\), choose three extras independently modulo the base span. Keep \(c_i=n_i\) on the base; its lifted rays now positively span the entire diagonal plane. It suffices to make the three differences \(c_j-n_j\) positively span the plane, because they are the images in the quotient by that diagonal. No two extras are parallel. If they positively span, choose \(c_j=-n_j\). Otherwise they lie in an open semicircle. In rotated plane coordinates write the extreme ones as \((\cos\gamma,\pm\sin\gamma)\), \(0<\gamma<\pi/2\); the middle one has positive first coordinate. At the lower, upper and middle normals choose desired difference directions \((d,1),(d,-1),(-1,0)\), respectively, with \(0<d<\tan\gamma\). These positively span, and each has negative dot product with its own normal. For such a direction \(v\), \(c=n-2(n\cdot v)v/|v|^2\) is a unit vector with difference a positive multiple of \(v\). This constructs the phases. Kronecker approaches these three phases while keeping the old ones near their original values. Again one actual odd lift positively spans.
+
+Both outcomes contradict the harmonic test at exact contacts. This proves \(r(E)\le3\). The corresponding angles lie in a finite-dimensional affine rational span with \(\pi\), hence form a countable set. For almost every list of at least five distinct angles, its first four independent relative parameters have no rational relation modulo \(\pi\): the exception is a countable union of hyperplanes. A bounded tangential polygon has a positive-spanning set of facet normals, proving the stated generic consequence.
+
+**Sharpness.** Every bounded circumscribed quadrilateral \(P=\{x:x\cdot n_i\le1/2,\ 1\le i\le4\}\) is universal. It suffices, by the planar completion theorem, to fit a width-one body \(K\). Put \(z(s)=[(h_K(s+t_i)-1/2)_{i=1}^4]\) in the two-dimensional quotient of \(\mathbb R^4\) by translations \(\{(v\cdot n_i)_i\}\). It is continuous and \(z(s+\pi)=-z(s)\). If it never meets 0, it meets every ray: for a prescribed line the determinant with its direction changes sign over a half-turn, and one of the two opposite parameters lands on the chosen ray. The image of the negative orthant in the quotient contains nonzero rays (the quotient map is open). For an \(s\) on one of them, a translation makes all four excesses nonpositive. If \(z(s)=0\), a translation sets all four to zero. A generic circumscribed quadrilateral has rank 3 as claimed. ∎
+
+## At most one accumulation direction
+
+The following topological obstruction is distinct from the rank bound: a countable set of rank one can have many limit points.
+
+**Theorem 2.** Under the same positive-spanning hypothesis, if \(C\) is universal, the set \(E\) has at most one accumulation direction on the full circle. In particular a bounded universal body defined as an intersection of tangents to one disk cannot have two distinct clusters of tangencies.
+
+**Proof.** For any finite list of angles, any open target phase condition attained by the odd integers has *bounded gaps* among odd integers. To see this, view \(n=2k+1\) as successive translates on its compact torus orbit closure. The translates of the target open set cover the closure by density of each orbit; a finite subcover gives a bound for the return waiting time from every \(k\). The same proof gives positive returns arbitrarily far out.
+
+Assume two distinct accumulation normals \(A,B\). Both belong to \(e(E)\), a closed set by continuity. Fix a finite positively spanning base and include \(A,B\) in it. The target phase on every base normal is itself. Choose a vector \(x\) with \(A\cdot x<0<B\cdot x\) (e.g. \(B-A\)). Choose two directions close to \(x\), on opposite sides of its ray, both having negative dot product with \(A\), and a third direction \(-x\) with negative product with \(B\). Make them differences \(c_1-A,c_2-A,c_3-B\) of unit endpoints as in Theorem 1. They positively span the quotient by the diagonal. Thus the base diagonal lifts and the three extra target lifts \((A,c_1),(A,c_2),(B,c_3)\) positively span \(\mathbb R^4\), with a fixed positive margin for sufficiently small perturbations.
+
+We realize a perturbation using a single actual degree and three distinct nearby contact normals. Fix a tolerance small enough for this margin. First require each base phase to be within one tenth of the tolerance of its target; this is attained at \(n=1\). Suppose a finite set of strict phase requirements has been attained. To add a contact near a requested cluster angle \(t_*\) with prescribed new phase \(c\), the current admissible odd integers have bounded gaps. Choose a fresh \(t=t_*+d\in E\) with nonzero \(|d|\) so small that an interval on which \(e(nd)\) stays within one tenth of the tolerance of \(c/e(t_*)\) is longer than that gap. Such intervals, of lengths proportional to \(1/|d|\), occur arbitrarily far out in the positive real \(n\)-axis. A currently admissible odd integer lies in one, and its base phase at \(t_*\) was already close to \(e(t_*)\). Its phase at \(t\) is therefore within the tolerance of \(c\). Keep this as an open constraint and repeat. Do this twice at \(A\) and once at \(B\). The nearby **normals themselves** can also be chosen inside the fixed margin. For the resulting finite list there is an odd degree \(n\ge3\) whose actual lifts positively span, contradicting the harmonic test. ∎
+
+**Scope.** These theorems do not assert that every area minimizer has a saturated radius-\(1/2\) disk with positively spanning contacts, that contact angles are individually rational multiples of \(\pi\), or that there can be no single accumulation. They give no unconditional improvement to the numerical area bounds. The extremal value is not determined here. Proofs are supplied as project research results; historical priority is not claimed. For the formulation of the covering problem and the classical width-one completion see [Gu, sections 1.1–1.2](https://github.com/FireflySentinel/optimization-constants-llm-experiment/blob/c9a9682a9bdf9cbc73a839953d35ef35eee84a81/lebesgue-universal-cover/PROOF.md).
